@@ -432,7 +432,7 @@ ${fb.length ? `
     <p>Write to <a href="mailto:${S.supportEmail}">${S.supportEmail}</a> with the name of the game. We will never ask for a password.</p>`;
   return legalShell(T, {
     h1: 'Delete your data', hi: 'अपना डेटा हटाएँ',
-    metaHtml: `How to remove data from ${esc(S.studio)} games on Android. Effective date: <time datetime="${S.legalEffectiveISO}">${esc(S.legalEffectiveDate)}</time>.`,
+    metaHtml: `How to remove data from ${esc(S.studio)} games on Android. Effective date: <time datetime="${S.deleteEffectiveISO ?? S.legalEffectiveISO}">${esc(S.deleteEffectiveDate ?? S.legalEffectiveDate)}</time>.`,
     inner, current: url.delete,
     title: `Delete your data | ${S.studio}`,
     description: `How to delete your data from ${S.studio} games: no account, uninstall or clear storage, and reset the advertising ID.`,
@@ -552,7 +552,7 @@ function notFoundPage() {
 
 // ---------- Text files ----------
 const sitemapPaths = ['/', ...GAMES.map(url.game), ...WITH_POLICY.map(url.privacy), url.delete, url.terms, url.contact];
-const policyDates = new Map(WITH_POLICY.map((g) => [url.privacy(g), g.privacy.effectiveISO]));
+const policyDates = new Map([...WITH_POLICY.map((g) => [url.privacy(g), g.privacy.effectiveISO]), [url.delete, S.deleteEffectiveISO]]);
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${sitemapPaths.map((p) => `  <url><loc>${abs(p)}</loc><lastmod>${policyDates.get(p) ?? S.legalEffectiveISO}</lastmod></url>`).join('\n')}
