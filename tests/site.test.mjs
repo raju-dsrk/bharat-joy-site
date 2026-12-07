@@ -102,6 +102,7 @@ test('Block Puzzle typos and the coming-soon privacy.html addresses redirect wit
   expect('/sudoku/privacy.html', '/sudoku/privacy');
   expect('/call-break/privacy.html', '/call-break/privacy');
   expect('/bubble-shooter/privacy.html', '/bubble-shooter/privacy');
+  expect('/saanp-seedhi/privacy.html', '/saanp-seedhi/privacy');
 
   // The privacy.html typo must be a single hop, not /block-puzzle/privacy.html then a pretty-URL 308.
   assert.equal(applyRedirects(rules, '/bharat-block-puzzle/privacy.html').destination, '/block-puzzle/privacy');
@@ -110,7 +111,7 @@ test('Block Puzzle typos and the coming-soon privacy.html addresses redirect wit
     '/', '/block-puzzle', '/block-puzzle/', '/block-puzzle/privacy', '/block-puzzle/privacy.html',
     '/bharat-ludo', '/bharat-ludo/', '/bharat-ludo/privacy', '/bharat-ludo/privacy.html',
     '/sweet-mela', '/sweet-mela/privacy', '/delete', '/delete.html', '/terms', '/contact',
-    '/carrom/privacy', '/sudoku/privacy', '/call-break/privacy', '/bubble-shooter/privacy',
+    '/carrom/privacy', '/sudoku/privacy', '/call-break/privacy', '/bubble-shooter/privacy', '/saanp-seedhi/privacy',
     '/app-ads.txt', '/robots.txt', '/sitemap.xml', '/404',
   ]) {
     assert.equal(applyRedirects(rules, path), null, `${path} must not be caught by _redirects`);
@@ -263,8 +264,8 @@ test('privacy pages match each game\'s SDKs and current behaviour', () => {
   const p = (slug) => visible(read(join(PUB, slug, 'privacy.html')));
   const all = {};
   for (const g of POLICY) all[g.id] = p(g.slug);
-  const { ludo, block, mela, carrom, sudoku, callbreak, bubble } = all;
-  assert.equal(POLICY.length, 7, 'all 7 finished games have a published policy');
+  const { ludo, block, mela, carrom, sudoku, callbreak, bubble, snakes } = all;
+  assert.equal(POLICY.length, 8, 'all 8 games have a published policy');
   // Every policy: AdMob rewarded + banner only, personalised ads via the advertising ID, UMP, the
   // Google HEAD Date time check, no account, the delete page, 18+.
   for (const g of POLICY) {
@@ -272,11 +273,18 @@ test('privacy pages match each game\'s SDKs and current behaviour', () => {
     assert.match(s, /Google AdMob ads in two formats only: rewarded video ads and banner ads/, g.id);
     assert.match(s, /never plays by itself/, g.id);
     assert.match(s, /no interstitial ads/, g.id);
-    assert.match(s, /personalised using the advertising ID/, g.id);
-    assert.match(s, /User Messaging Platform \(UMP\)/, g.id);
-    assert.match(s, /European Economic Area \(EEA\), the UK or Switzerland/, g.id);
-    assert.match(s, /HTTPS HEAD request, with no body, to https:\/\/www\.google\.com\/generate_204 and reads only the Date header/, g.id);
-    assert.match(s, /no advertising or device ID/, g.id);
+    // Saanp Seedhi's app has no consent form, rewarded-ad limits or time check yet, so its policy
+    // says none of that (see the audit notes in the pull request); every other game has all three.
+    if (g.id !== 'snakes') {
+      assert.match(s, /personalised using the advertising ID/, g.id);
+      assert.match(s, /User Messaging Platform \(UMP\)/, g.id);
+      assert.match(s, /European Economic Area \(EEA\), the UK or Switzerland/, g.id);
+      assert.match(s, /HTTPS HEAD request, with no body, to https:\/\/www\.google\.com\/generate_204 and reads only the Date header/, g.id);
+      assert.match(s, /no advertising or device ID/, g.id);
+      assert.match(s, /at most 11 rewarded ads a day, with a 60-second wait after each one/, g.id);
+    } else {
+      assert.ok(!/User Messaging Platform|generate_204|at most 11 rewarded/.test(s), 'Snakes policy claims only what the app does today');
+    }
     assert.ok(!/worldtimeapi|timeapi\.io/.test(s), `${g.id}: only the Google HEAD time check`);
     assert.ok(s.includes(`${g.nameEn} is intended for adults aged 18 and over.`), `${g.id}: 18+`);
     assert.ok(!/children under 13/.test(s), g.id);
@@ -284,7 +292,7 @@ test('privacy pages match each game\'s SDKs and current behaviour', () => {
     assert.ok(read(join(PUB, g.slug, 'privacy.html')).includes('href="/delete"'), `${g.id} links the delete page`);
     assert.ok(s.includes(g.package), `${g.slug} names its package`);
     assert.ok(s.includes(S.supportEmail));
-    assert.ok(read(join(PUB, g.slug, 'privacy.html')).includes('<time datetime="2026-11-24">24 November 2026</time>'), `${g.id} date`);
+    assert.ok(read(join(PUB, g.slug, 'privacy.html')).includes('<time datetime="2026-12-07">7 December 2026</time>'), `${g.id} date`);
   }
   // The real Privacy choices path in each app (never a generic "Account" for games without one).
   const paths = {
@@ -307,7 +315,12 @@ test('privacy pages match each game\'s SDKs and current behaviour', () => {
   assert.ok(read(join(PUB, 'bharat-ludo/privacy.html')).includes('href="https://policies.google.com/privacy"'), 'Ludo links Google privacy policy');
   for (const id of ['mela', 'carrom', 'sudoku', 'callbreak', 'bubble']) {
     assert.match(all[id], /does not include Firebase or any other analytics service/, id);
+    // The time check also reaches Google, so Google (not only AdMob) is the one third party.
+    assert.match(all[id], /Google is the only third party that receives data from this app: AdMob for ads, and the time check described below/, id);
+    assert.ok(!/AdMob is the only third party/.test(all[id]), `${id}: AdMob is not the only party that sees the phone`);
   }
+  assert.match(snakes, /Google, through AdMob, is the only third party that receives data from this app/);
+  assert.match(snakes, /does not include Firebase or any other analytics service/);
   // Block Puzzle: Firebase Analytics is added to the release build; the code logs no custom events.
   assert.match(block, /Analytics \(Google Firebase Analytics\)/);
   assert.match(block, /does not send any events of its own/);
@@ -321,10 +334,15 @@ test('privacy pages match each game\'s SDKs and current behaviour', () => {
   assert.match(del, /Usage events in Bharat Ludo and Bharat Block Puzzle\b/);
   assert.match(del, /Bharat Ludo and Bharat Block Puzzle send usage data/);
   assert.match(del, /Android backup in Bharat Call Break/);
+  assert.match(del, /Bharat Saanp Seedhi[^,]*, package com\.bharatjoy\.saanpseedhi/, 'delete page covers Saanp Seedhi');
+  assert.ok(read(join(PUB, 'delete.html')).includes('<time datetime="2026-12-07">7 December 2026</time>'), 'delete page date moved with its edit');
   assert.match(bubble, /bottom of the level map and of the game screen/);
   // Banners: no banner in Ludo Pass and Play; Carrom and Call Break show it in Pass and Play.
   assert.match(ludo, /There is no banner in Pass and Play/);
-  assert.match(carrom, /including Pass and Play matches/);
+  assert.match(carrom, /bottom of the match screen while you play, including Pass and Play matches/);
+  assert.match(carrom, /no banner on the home screen or in menus/);
+  assert.ok(!/banner is shown on the home screen/.test(carrom), 'Carrom banner is match-only in the app');
+  assert.match(snakes, /bottom of the game screen during a match, including Pass and Play matches/);
   assert.match(callbreak, /including Pass and Play matches/);
   assert.match(mela, /on the level map and on the results screen, not while you play a level/);
   // Reminders only where the app schedules them.
@@ -333,7 +351,7 @@ test('privacy pages match each game\'s SDKs and current behaviour', () => {
   assert.match(block, /No data is sent for it and no push server is used/);
   assert.match(mela, /at most one local notification a day, around 6 pm/);
   assert.match(bubble, /around 7:30 pm India time/);
-  for (const id of ['sudoku', 'carrom', 'callbreak']) assert.match(all[id], /does not schedule or show notifications/, id);
+  for (const id of ['sudoku', 'carrom', 'callbreak', 'snakes']) assert.match(all[id], /does not schedule or show notifications/, id);
   // Sweet Mela and Carrom do not collect a name, picture or gender.
   for (const id of ['mela', 'carrom']) {
     assert.match(all[id], /does not ask for your name, a picture or your gender/, id);
@@ -395,7 +413,7 @@ test('home shows all 8 games as equal cards in one Our games grid, in EN and HI'
     assert.ok(card.includes(`<a class="more" href="/${g.slug}/">`), `${id} Read about links to its game page`);
     assert.ok(existsSync(join(PUB, g.slug, 'index.html')), `${id} game page exists`);
   }
-  assert.ok(!existsSync(join(PUB, 'saanp-seedhi/privacy.html')), 'no Snakes policy');
+  assert.ok(existsSync(join(PUB, 'saanp-seedhi/privacy.html')), 'Snakes policy page exists');
   assert.ok(!/play\.google\.com/.test(grid));
   for (const g of POLICY.filter((x) => !x.featured)) {
     assert.ok(read(join(PUB, 'sitemap.xml')).includes(`<loc>${S.domain}/${g.slug}/privacy</loc>`), `${g.slug} in sitemap`);
@@ -460,17 +478,12 @@ test('coming-soon pages show the Coming soon badge in EN + HI and have no Play l
   }
 });
 
-test('coming-soon pages link their privacy policy, except Saanp Seedhi which has none', () => {
+test('coming-soon pages link their privacy policy', () => {
   for (const g of COMING) {
     const html = pageOf(g);
     const links = html.slice(html.indexOf('<p class="links">'), html.indexOf('</p>', html.indexOf('<p class="links">')));
-    if (g.id === 'snakes') {
-      assert.equal(g.privacy.published, false);
-      assert.ok(!links.includes('/privacy'), 'Snakes page has no privacy link');
-      assert.ok(!html.includes('href="/saanp-seedhi/privacy"'), 'Snakes page links no Snakes policy anywhere');
-    } else {
-      assert.ok(links.includes(`href="/${g.slug}/privacy"`), `${g.slug} page links its policy`);
-    }
+    assert.equal(g.privacy.published, true, `${g.id} policy published`);
+    assert.ok(links.includes(`href="/${g.slug}/privacy"`), `${g.slug} page links its policy`);
   }
 });
 
