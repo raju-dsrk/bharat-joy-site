@@ -10,6 +10,8 @@
     "platform": "Google Play",
     "legalEffectiveDate": "12 November 2026",
     "legalEffectiveISO": "2026-11-12",
+    "deleteEffectiveDate": "7 December 2026",
+    "deleteEffectiveISO": "2026-12-07",
     "themeColor": "#6b1d24",
     "ogImage": "/assets/img/og-home.jpg"
   },
@@ -66,8 +68,8 @@
       ],
       "privacy": {
         "published": true,
-        "effectiveDate": "24 November 2026",
-        "effectiveISO": "2026-11-24",
+        "effectiveDate": "7 December 2026",
+        "effectiveISO": "2026-12-07",
         "stays": [
           "The name you type",
           "A profile photo you choose, after the app shrinks it",
@@ -82,7 +84,7 @@
           {
             "h": "Ads (Google AdMob)",
             "p": [
-              "{name} shows Google AdMob ads in two formats only: rewarded video ads and banner ads. A rewarded ad never plays by itself: it starts only after you tap a button that shows an ad icon and names the reward, and there is a daily limit. A banner sits at the bottom of the game screen in matches against the computer. There is no banner in Pass and Play. There are no interstitial ads or other full-screen ads between games.",
+              "{name} shows Google AdMob ads in two formats only: rewarded video ads and banner ads. A rewarded ad never plays by itself: it starts only after you tap a button that shows an ad icon and names the reward, and the app allows at most 11 rewarded ads a day, with a 60-second wait after each one. A banner sits at the bottom of the game screen in matches against the computer. There is no banner in Pass and Play. There are no interstitial ads or other full-screen ads between games.",
               "AdMob may collect and use the advertising ID, device and app information, approximate location from the IP address, ad interactions, and its own diagnostics, to serve, personalise, measure and limit ads, and to prevent fraud. Ads can be personalised using the advertising ID, depending on your consent choices. See <a href=\"https://policies.google.com/technologies/ads\">how Google uses information from apps that use its services</a>. You can reset or delete the advertising ID in your phone's settings (Google, then Ads).",
               "If you are in the European Economic Area (EEA), the UK or Switzerland, the app asks for your consent through Google's User Messaging Platform (UMP) before it requests ads, and your choice decides whether ads can be personalised. You can change your choice at any time in Account, then Settings, then Privacy choices. This entry appears when Google's consent rules apply to you."
             ]
@@ -163,8 +165,8 @@
       ],
       "privacy": {
         "published": true,
-        "effectiveDate": "24 November 2026",
-        "effectiveISO": "2026-11-24",
+        "effectiveDate": "7 December 2026",
+        "effectiveISO": "2026-12-07",
         "stays": [
           "The name and icon you choose",
           "Optional gender, if you choose to give it. It is never sent to ads, and you can clear it in Settings.",
@@ -176,7 +178,7 @@
           {
             "h": "Ads (Google AdMob)",
             "p": [
-              "{name} shows Google AdMob ads in two formats only: rewarded video ads and banner ads. A rewarded ad never plays by itself: it starts only after you tap a button that shows an ad icon and names the reward, and there is a daily limit. A banner is shown on the game screen only. There are no interstitial ads or other full-screen ads between games.",
+              "{name} shows Google AdMob ads in two formats only: rewarded video ads and banner ads. A rewarded ad never plays by itself: it starts only after you tap a button that shows an ad icon and names the reward, and the app allows at most 11 rewarded ads a day, with a 60-second wait after each one. A banner is shown on the game screen only. There are no interstitial ads or other full-screen ads between games.",
               "AdMob may collect and use the advertising ID, device and app information, approximate location from the IP address, ad interactions, and its own diagnostics, to serve, personalise, measure and limit ads, and to prevent fraud. Ads can be personalised using the advertising ID, depending on your consent choices. See <a href=\"https://policies.google.com/technologies/ads\">how Google uses information from apps that use its services</a>. You can reset or delete the advertising ID in your phone's settings (Google, then Ads).",
               "If you are in the European Economic Area (EEA), the UK or Switzerland, the app asks for your consent through Google's User Messaging Platform (UMP) before it requests ads, and your choice decides whether ads can be personalised. You can change your choice at any time in Settings (the gear on the home screen), then Privacy choices. This entry appears when Google's consent rules apply to you."
             ]
@@ -256,8 +258,8 @@
       ],
       "privacy": {
         "published": true,
-        "effectiveDate": "24 November 2026",
-        "effectiveISO": "2026-11-24",
+        "effectiveDate": "7 December 2026",
+        "effectiveISO": "2026-12-07",
         "stays": [
           "Level progress, scores, stars, coins, lives, boosters and streaks",
           "Daily gift, Daily Thali, event, shop and album progress",
@@ -268,10 +270,10 @@
           {
             "h": "Ads (Google AdMob)",
             "p": [
-              "{name} shows Google AdMob ads in two formats only: rewarded video ads and banner ads. A rewarded ad never plays by itself: it starts only after you tap a button that shows an ad icon and names the reward, and there is a daily limit. A banner is shown on the level map and on the results screen, not while you play a level. There are no interstitial ads or other full-screen ads between games. Ads are limited to content rated PG.",
+              "{name} shows Google AdMob ads in two formats only: rewarded video ads and banner ads. A rewarded ad never plays by itself: it starts only after you tap a button that shows an ad icon and names the reward, and the app allows at most 11 rewarded ads a day, with a 60-second wait after each one. A banner is shown on the level map and on the results screen, not while you play a level. There are no interstitial ads or other full-screen ads between games. Ads are limited to content rated PG.",
               "AdMob may collect and use the advertising ID, device and app information, approximate location from the IP address, ad interactions, and its own diagnostics, to serve, personalise, measure and limit ads, and to prevent fraud. Ads can be personalised using the advertising ID, depending on your consent choices. See <a href=\"https://policies.google.com/technologies/ads\">how Google uses information from apps that use its services</a>. You can reset or delete the advertising ID in your phone's settings (Google, then Ads).",
               "If you are in the European Economic Area (EEA), the UK or Switzerland, the app asks for your consent through Google's User Messaging Platform (UMP) before it requests ads, and your choice decides whether ads can be personalised. You can change your choice at any time in Settings, then Privacy choices. This entry appears when Google's consent rules apply to you.",
-              "AdMob is the only third party that receives data from this app. {name} does not include Firebase or any other analytics service."
+              "Google is the only third party that receives data from this app: AdMob for ads, and the time check described below. {name} does not include Firebase or any other analytics service."
             ]
           },
           {
@@ -346,8 +348,8 @@
       "lineHi": "कैरम बोर्ड, कंप्यूटर के साथ या दोस्तों के साथ।",
       "privacy": {
         "published": true,
-        "effectiveDate": "24 November 2026",
-        "effectiveISO": "2026-11-24",
+        "effectiveDate": "7 December 2026",
+        "effectiveISO": "2026-12-07",
         "stays": [
           "Saved matches, stats, rewards, streaks and unlocked items",
           "Coin balance",
@@ -359,10 +361,10 @@
           {
             "h": "Ads (Google AdMob)",
             "p": [
-              "{name} shows Google AdMob ads in two formats only: rewarded video ads and banner ads. A rewarded ad never plays by itself: it starts only after you tap a button that shows an ad icon and names the reward, and there is a daily limit. A banner is shown on the home screen and during matches, including Pass and Play matches. There are no interstitial ads or other full-screen ads between games.",
+              "{name} shows Google AdMob ads in two formats only: rewarded video ads and banner ads. A rewarded ad never plays by itself: it starts only after you tap a button that shows an ad icon and names the reward, and the app allows at most 11 rewarded ads a day, with a 60-second wait after each one. A banner is shown at the bottom of the match screen while you play, including Pass and Play matches. There is no banner on the home screen or in menus. There are no interstitial ads or other full-screen ads between games.",
               "AdMob may collect and use the advertising ID, device and app information, approximate location from the IP address, ad interactions, and its own diagnostics, to serve, personalise, measure and limit ads, and to prevent fraud. Ads can be personalised using the advertising ID, depending on your consent choices. See <a href=\"https://policies.google.com/technologies/ads\">how Google uses information from apps that use its services</a>. You can reset or delete the advertising ID in your phone's settings (Google, then Ads).",
               "If you are in the European Economic Area (EEA), the UK or Switzerland, the app asks for your consent through Google's User Messaging Platform (UMP) before it requests ads, and your choice decides whether ads can be personalised. You can change your choice at any time in Settings, then Privacy choices. This entry appears when Google's consent rules apply to you.",
-              "AdMob is the only third party that receives data from this app. {name} does not include Firebase or any other analytics service. {studio} does not collect personal data or run servers for this game."
+              "Google is the only third party that receives data from this app: AdMob for ads, and the time check described below. {name} does not include Firebase or any other analytics service. {studio} does not collect personal data or run servers for this game."
             ]
           },
           {
@@ -443,8 +445,8 @@
       "lineHi": "नौ बाय नौ अंकों की पहेली।",
       "privacy": {
         "published": true,
-        "effectiveDate": "24 November 2026",
-        "effectiveISO": "2026-11-24",
+        "effectiveDate": "7 December 2026",
+        "effectiveISO": "2026-12-07",
         "stays": [
           "The name and built-in avatar you choose",
           "Optional gender, if you choose to give it. It is never sent to ads.",
@@ -457,10 +459,10 @@
           {
             "h": "Ads (Google AdMob)",
             "p": [
-              "{name} shows Google AdMob ads in two formats only: rewarded video ads and banner ads. A rewarded ad never plays by itself: it starts only after you tap a button that shows an ad icon and names the reward, and there is a daily limit. A banner is shown at the bottom of the puzzle screen. There are no interstitial ads or other full-screen ads between games.",
+              "{name} shows Google AdMob ads in two formats only: rewarded video ads and banner ads. A rewarded ad never plays by itself: it starts only after you tap a button that shows an ad icon and names the reward, and the app allows at most 11 rewarded ads a day, with a 60-second wait after each one. A banner is shown at the bottom of the puzzle screen. There are no interstitial ads or other full-screen ads between games.",
               "AdMob may collect and use the advertising ID, device and app information, approximate location from the IP address, ad interactions, and its own diagnostics, to serve, personalise, measure and limit ads, and to prevent fraud. Ads can be personalised using the advertising ID, depending on your consent choices. See <a href=\"https://policies.google.com/technologies/ads\">how Google uses information from apps that use its services</a>. You can reset or delete the advertising ID in your phone's settings (Google, then Ads).",
               "If you are in the European Economic Area (EEA), the UK or Switzerland, the app asks for your consent through Google's User Messaging Platform (UMP) before it requests ads, and your choice decides whether ads can be personalised. You can change your choice at any time in Profile, then Settings, then Privacy choices. This entry appears when Google's consent rules apply to you.",
-              "AdMob is the only third party that receives data from this app. {name} does not include Firebase or any other analytics service."
+              "Google is the only third party that receives data from this app: AdMob for ads, and the time check described below. {name} does not include Firebase or any other analytics service."
             ]
           },
           {
@@ -531,8 +533,8 @@
       "lineHi": "ताश का खेल।",
       "privacy": {
         "published": true,
-        "effectiveDate": "24 November 2026",
-        "effectiveISO": "2026-11-24",
+        "effectiveDate": "7 December 2026",
+        "effectiveISO": "2026-12-07",
         "staysIntro": "The app saves the following in private storage on the device. The game does not upload it (see Android backup below).",
         "stays": [
           "The name and built-in avatar you choose",
@@ -547,10 +549,10 @@
           {
             "h": "Ads (Google AdMob)",
             "p": [
-              "{name} shows Google AdMob ads in two formats only: rewarded video ads and banner ads. A rewarded ad never plays by itself: it starts only after you tap a button that shows an ad icon and names the reward, and there is a daily limit. A banner is shown at the bottom of the game screen during a match, including Pass and Play matches. There are no interstitial ads or other full-screen ads between games.",
+              "{name} shows Google AdMob ads in two formats only: rewarded video ads and banner ads. A rewarded ad never plays by itself: it starts only after you tap a button that shows an ad icon and names the reward, and the app allows at most 11 rewarded ads a day, with a 60-second wait after each one. A banner is shown at the bottom of the game screen during a match, including Pass and Play matches. There are no interstitial ads or other full-screen ads between games.",
               "AdMob may collect and use the advertising ID, device and app information, approximate location from the IP address, ad interactions, and its own diagnostics, to serve, personalise, measure and limit ads, and to prevent fraud. Ads can be personalised using the advertising ID, depending on your consent choices. See <a href=\"https://policies.google.com/technologies/ads\">how Google uses information from apps that use its services</a>. You can reset or delete the advertising ID in your phone's settings (Google, then Ads).",
               "If you are in the European Economic Area (EEA), the UK or Switzerland, the app asks for your consent through Google's User Messaging Platform (UMP) before it requests ads, and your choice decides whether ads can be personalised. You can change your choice at any time in Settings, then Privacy choices. This entry appears when Google's consent rules apply to you.",
-              "AdMob is the only third party that receives data from this app. {name} does not include Firebase or any other analytics service."
+              "Google is the only third party that receives data from this app: AdMob for ads, and the time check described below. {name} does not include Firebase or any other analytics service."
             ]
           },
           {
@@ -625,8 +627,8 @@
       "lineHi": "निशाना लगाओ, मिलाओ और फोड़ो।",
       "privacy": {
         "published": true,
-        "effectiveDate": "24 November 2026",
-        "effectiveISO": "2026-11-24",
+        "effectiveDate": "7 December 2026",
+        "effectiveISO": "2026-12-07",
         "stays": [
           "The name and built-in avatar you choose",
           "Optional gender, if you choose to give it. It is never sent to ads.",
@@ -638,10 +640,10 @@
           {
             "h": "Ads (Google AdMob)",
             "p": [
-              "{name} shows Google AdMob ads in two formats only: rewarded video ads and banner ads. A rewarded ad never plays by itself: it starts only after you tap a button that shows an ad icon and names the reward, and there is a daily limit. A banner is shown at the bottom of the level map and of the game screen while you play a level. There are no interstitial ads or other full-screen ads between games.",
+              "{name} shows Google AdMob ads in two formats only: rewarded video ads and banner ads. A rewarded ad never plays by itself: it starts only after you tap a button that shows an ad icon and names the reward, and the app allows at most 11 rewarded ads a day, with a 60-second wait after each one. A banner is shown at the bottom of the level map and of the game screen while you play a level. There are no interstitial ads or other full-screen ads between games.",
               "AdMob may collect and use the advertising ID, device and app information, approximate location from the IP address, ad interactions, and its own diagnostics, to serve, personalise, measure and limit ads, and to prevent fraud. Ads can be personalised using the advertising ID, depending on your consent choices. See <a href=\"https://policies.google.com/technologies/ads\">how Google uses information from apps that use its services</a>. You can reset or delete the advertising ID in your phone's settings (Google, then Ads).",
               "If you are in the European Economic Area (EEA), the UK or Switzerland, the app asks for your consent through Google's User Messaging Platform (UMP) before it requests ads, and your choice decides whether ads can be personalised. You can change your choice at any time in Profile (tap your avatar on the home screen), then Privacy options. This entry appears when Google's consent rules apply to you.",
-              "AdMob is the only third party that receives data from this app. {name} does not include Firebase or any other analytics service."
+              "Google is the only third party that receives data from this app: AdMob for ads, and the time check described below. {name} does not include Firebase or any other analytics service."
             ]
           },
           {
@@ -708,7 +710,41 @@
       ],
       "lineEn": "Snakes and ladders with Pass and Play and vs AI.",
       "lineHi": "साँप सीढ़ी, पास एंड प्ले और AI के साथ।",
-      "privacy": { "published": false }
+      "privacy": {
+        "published": true,
+        "effectiveDate": "7 December 2026",
+        "effectiveISO": "2026-12-07",
+        "stays": [
+          "The name, built-in avatar and pawn you choose",
+          "Optional gender, if you choose to give it. It is never sent to ads.",
+          "A saved match, including the names you type for Pass and Play players",
+          "Coins, XP, daily gift, daily spin and streak counters, Daily Board and achievement progress",
+          "Sound, vibration, theme and language settings",
+          "Clock records (the latest time the app has seen, and the day it was installed), so daily rewards cannot be repeated by changing the phone's clock"
+        ],
+        "sections": [
+          {
+            "h": "Ads (Google AdMob)",
+            "p": [
+              "{name} shows Google AdMob ads in two formats only: rewarded video ads and banner ads. A rewarded ad never plays by itself: it starts only after you tap a button that shows an ad icon and names the reward. A banner is shown at the bottom of the game screen during a match, including Pass and Play matches. There are no interstitial ads or other full-screen ads between games.",
+              "AdMob may collect and use the advertising ID, device and app information, approximate location from the IP address, ad interactions, and its own diagnostics, to serve, personalise, measure and limit ads, and to prevent fraud. See <a href=\"https://policies.google.com/technologies/ads\">how Google uses information from apps that use its services</a>. You can reset or delete the advertising ID in your phone's settings (Google, then Ads).",
+              "Google, through AdMob, is the only third party that receives data from this app. {name} does not include Firebase or any other analytics service. The app needs the internet only to show ads."
+            ]
+          },
+          {
+            "h": "No reminders",
+            "p": [
+              "{name} does not schedule or show notifications."
+            ]
+          },
+          {
+            "h": "Sharing and vibration",
+            "p": [
+              "The share button on the result screen passes a short line about the result, which can include the winner's name, to your phone's share sheet. It leaves the phone only if you then send it. The app does not receive the list of people you share with. Vibration only runs when that setting is on."
+            ]
+          }
+        ]
+      }
     }
   ],
 

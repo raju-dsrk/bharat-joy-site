@@ -16,7 +16,7 @@ tests/site.test.mjs   node:test checks (output up to date, links, copy rules in 
 tests/woff2-cmap.mjs  reads a WOFF2 font's character map (used by the font coverage test)
 public/               the website, deployed as-is
   index.html, bharat-ludo/, block-puzzle/, sweet-mela/ (each with index.html and privacy.html),
-  carrom/, sudoku/, call-break/, bubble-shooter/ (privacy.html only, Coming soon games),
+  carrom/, sudoku/, call-break/, bubble-shooter/, saanp-seedhi/ (Coming soon games),
   delete.html, terms.html, contact.html, 404.html, robots.txt, sitemap.xml, app-ads.txt, _headers, _redirects,
   assets/ (css, js, fonts + licences, img)
 ```
@@ -36,7 +36,7 @@ Pages serves `terms.html` at `/terms` and `bharat-ludo/privacy.html` at `/bharat
 
 `public/_redirects` sends the mistyped path `/bharat-block-puzzle` (and anything under it) to the matching `/block-puzzle` URL with a 301. `/bharat-block-puzzle/privacy.html` and `/bharat-block-puzzle/privacy` both go straight to `/block-puzzle/privacy`.
 
-`/carrom/privacy.html`, `/sudoku/privacy.html`, `/call-break/privacy.html` and `/bubble-shooter/privacy.html` redirect directly to the address without `.html` with a 301.
+`/carrom/privacy.html`, `/sudoku/privacy.html`, `/call-break/privacy.html`, `/bubble-shooter/privacy.html` and `/saanp-seedhi/privacy.html` redirect directly to the address without `.html` with a 301.
 
 ### Custom domain (tejona.com)
 
@@ -48,7 +48,7 @@ Pages serves `terms.html` at `/terms` and `bharat-ludo/privacy.html` at `/bharat
 ### Play Console links
 
 - Website: `https://tejona.com`
-- Privacy policy: `https://tejona.com/bharat-ludo/privacy` (and `/block-puzzle/privacy`, `/sweet-mela/privacy`, `/carrom/privacy`, `/sudoku/privacy`, `/call-break/privacy`, `/bubble-shooter/privacy`)
+- Privacy policy: `https://tejona.com/bharat-ludo/privacy` (and `/block-puzzle/privacy`, `/sweet-mela/privacy`, `/carrom/privacy`, `/sudoku/privacy`, `/call-break/privacy`, `/bubble-shooter/privacy`, `/saanp-seedhi/privacy`)
 - Data deletion URL: `https://tejona.com/delete`
 
 ## Editing content
@@ -59,7 +59,7 @@ All content that changes lives in `data/site.data.json`:
 - **New icon:** `python3 tools/images.py icon path/to/icon-512.png ludo-icon` writes `public/assets/img/icons/ludo-icon-96.webp`, `-192.webp` and `-512.jpg`. Point the game's `icon` at the base path (`/assets/img/icons/ludo-icon`). Screenshots: `tools/images.py shot ...`, band art: `tools/images.py band ...`.
 - **Status:** `closed-testing`, `coming-soon`, `in-workshop` or `live`. The home page shows every game as an equal card in one Our games grid (icon from `icon`-192.webp, EN + HI name, status badge, `cardEn` / `cardHi` line, privacy link where a policy is published). `"listed": false` would keep a game off every page, list and the sitemap. Labels for each are in the `status` block. A Google Play button only appears when `status` is `live` **and** `playUrl` is set. Closed testing shows the label "Coming to Google Play" with no link.
 - **Features, taglines, summaries:** `featuresEn` / `featuresHi` and friends. Hindi uses स्तर for level.
-- **Privacy policy text:** each game's `privacy.sections`. Write it from that game's real SDKs, never by copying another game. A game only gets a privacy page when `privacy.published` is `true`, including workshop games. Carrom, Sudoku, Call Break and Bubble Shooter are `coming-soon` with a published policy and no game page or Play link. Every policy names that game's real Privacy choices path and describes only what the app does (checked against each game repo on 24 November 2026). Optional `privacy.effectiveDate` / `privacy.effectiveISO`, `privacy.deletion` and `privacy.staysIntro` override the shared legal date, deletion paragraph and storage sentence for that policy.
+- **Privacy policy text:** each game's `privacy.sections`. Write it from that game's real SDKs, never by copying another game. A game only gets a privacy page when `privacy.published` is `true`, including workshop games. Carrom, Sudoku, Call Break, Bubble Shooter and Saanp Seedhi are `coming-soon` with a published policy and no Play link. Every policy names that game's real Privacy choices path and describes only what the app does (checked against each game repo on 24 November 2026, and again on 7 December 2026). Optional `privacy.effectiveDate` / `privacy.effectiveISO`, `privacy.deletion` and `privacy.staysIntro` override the shared legal date, deletion paragraph and storage sentence for that policy.
 - **Site-wide text** (nav, footer, contact page, Hindi strings): the `strings` block.
 
 Then:
