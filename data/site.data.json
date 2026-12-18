@@ -745,6 +745,50 @@
           }
         ]
       }
+    },
+    {
+      "id": "watersort",
+      "slug": "water-sort",
+      "privacyOnly": true,
+      "package": "com.bharatjoy.watersort",
+      "nameEn": "Bharat Water Sort",
+      "nameHi": "भारत वॉटर सॉर्ट",
+      "icon": "/assets/img/icons/watersort-icon",
+      "privacy": {
+        "published": true,
+        "effectiveDate": "18 December 2026",
+        "effectiveISO": "2026-12-18",
+        "stays": [
+          "Levels in progress and the daily challenge in progress",
+          "Levels unlocked, stars, streaks and achievements",
+          "Coins, daily rewards, and the tube and background skins you unlock and use",
+          "Sound, music, vibration, colour-blind mode, language and theme settings",
+          "Ad limit records (how many rewarded ads you watched today, and when you last watched one), so the daily limit works"
+        ],
+        "sections": [
+          {
+            "h": "Ads (Google AdMob)",
+            "p": [
+              "{name} shows Google AdMob ads in two formats only: rewarded video ads and banner ads. A rewarded ad never plays by itself: it starts only after you tap a button that shows an ad icon and names the reward, and the app allows at most 11 rewarded ads a day, with a 60-second wait after each one. A banner is shown at the bottom of the game screen while you play a level, not during the tutorial and not while a dialog is open. There are no interstitial ads or other full-screen ads between games.",
+              "AdMob may collect and use the advertising ID, device and app information, approximate location from the IP address, ad interactions, and its own diagnostics, to serve, personalise, measure and limit ads, and to prevent fraud. Ads can be personalised using the advertising ID, depending on your consent choices. See <a href=\"https://policies.google.com/technologies/ads\">how Google uses information from apps that use its services</a>. You can reset or delete the advertising ID in your phone's settings (Google, then Ads).",
+              "If you are in the European Economic Area (EEA), the UK or Switzerland, the app asks for your consent through Google's User Messaging Platform (UMP) before it requests ads, and your choice decides whether ads can be personalised. You can change your choice at any time in Settings, then Privacy choices. This entry appears when Google's consent rules apply to you.",
+              "Google, through AdMob, is the only third party that receives data from this app. {name} does not include Firebase or any other analytics service."
+            ]
+          },
+          {
+            "h": "No reminders",
+            "p": [
+              "{name} does not schedule or show notifications."
+            ]
+          },
+          {
+            "h": "Vibration",
+            "p": [
+              "Vibration only runs when that setting is on."
+            ]
+          }
+        ]
+      }
     }
   ],
 

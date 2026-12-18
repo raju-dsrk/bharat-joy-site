@@ -15,7 +15,11 @@ const DOMAIN = S.domain.replace(/\/+$/, '');
 const HOST = DOMAIN.replace(/^https?:\/\//, '');
 const STR = DATA.strings;
 // A game with "listed": false (for example one still being built) stays off every page, list and sitemap.
-const GAMES = DATA.games.filter((g) => g.listed !== false);
+// A game with "privacyOnly": true has a published privacy policy (and appears in the policy lists, the delete page
+// and the sitemap) but no game page or home card yet, for example while its store listing is being prepared.
+const LISTED = DATA.games.filter((g) => g.listed !== false);
+const GAMES = LISTED.filter((g) => !g.privacyOnly);
+const PRIVACY_ONLY = LISTED.filter((g) => g.privacyOnly && g.privacy && g.privacy.published);
 const FEATURED = GAMES.filter((g) => g.featured);
 const WORKSHOP = GAMES.filter((g) => !g.featured);
 // Every listed game has its own page: the featured three (closed testing) and the coming-soon ones.
@@ -27,7 +31,7 @@ for (const g of GAMES) {
   if (g.shots.length < 2) throw new Error(`${g.id} needs two shots for its game page`);
   if (g.featuresEn.length !== g.featuresHi.length) throw new Error(`${g.id} featuresEn and featuresHi differ in length`);
 }
-const WITH_POLICY = GAMES.filter((g) => g.privacy && g.privacy.published);
+const WITH_POLICY = LISTED.filter((g) => g.privacy && g.privacy.published);
 
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const fill = (s, g = {}) => String(s ?? '')
@@ -365,7 +369,7 @@ ${sections}
   </article>
   </main>
   <nav class="legal-foot" aria-label="Related">
-    <a href="${url.game(g)}">${T.s('backTo', g)}</a>
+    ${g.privacyOnly ? `<a href="/">${T.s('home')}</a>` : `<a href="${url.game(g)}">${T.s('backTo', g)}</a>`}
     <a href="${url.delete}">${T.s('delete')}</a>
     <a href="/">${esc(S.studio)}</a>
   </nav>`;
@@ -495,7 +499,7 @@ function contactPage() {
     const inner = `${icon(g, 48, '', '', ' loading="lazy" decoding="async"')}<span><strong>${esc(g.nameEn)}</strong><span lang="hi">${esc(g.nameHi)}</span></span>`;
     const name = `<a class="contact-game" href="${url.game(g)}">${inner}</a>`;
     return `<li>${name}${g.privacy.published ? ` <a class="small" href="${url.privacy(g)}">${T.s('privacyPolicy')}</a>` : ''}</li>`;
-  }).join('\n        ');
+  }).concat(PRIVACY_ONLY.map((g) => `<li><span><strong>${esc(g.nameEn)}</strong> <span lang="hi">${esc(g.nameHi)}</span></span> <a class="small" href="${url.privacy(g)}">${T.s('privacyPolicy')}</a></li>`)).join('\n        ');
   const body = `
   <main id="main" class="contact">
   <section class="wrap">
