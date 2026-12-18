@@ -13,6 +13,8 @@ const DATA = JSON.parse(readFileSync(join(ROOT, 'data/site.data.json'), 'utf8'))
 const S = DATA.site;
 const FEATURED = DATA.games.filter((g) => g.featured);
 const POLICY = DATA.games.filter((g) => g.privacy?.published);
+// privacyOnly games have a policy page but no game page yet.
+const PAGED = DATA.games.filter((g) => !g.privacyOnly);
 
 function walk(dir) {
   return readdirSync(dir).flatMap((n) => {
@@ -42,7 +44,7 @@ test('generated output is up to date with the data file', () => {
 
 test('every required page and root file exists', () => {
   const need = ['index.html', '404.html', 'delete.html', 'terms.html', 'contact.html', 'robots.txt', 'sitemap.xml', 'app-ads.txt', '_headers', '_redirects', 'favicon.ico'];
-  for (const g of DATA.games) need.push(`${g.slug}/index.html`);
+  for (const g of PAGED) need.push(`${g.slug}/index.html`);
   for (const g of POLICY) need.push(`${g.slug}/privacy.html`);
   for (const f of need) assert.ok(existsSync(join(PUB, f)), `missing ${f}`);
 });
@@ -265,7 +267,7 @@ test('privacy pages match each game\'s SDKs and current behaviour', () => {
   const all = {};
   for (const g of POLICY) all[g.id] = p(g.slug);
   const { ludo, block, mela, carrom, sudoku, callbreak, bubble, snakes } = all;
-  assert.equal(POLICY.length, 8, 'all 8 games have a published policy');
+  assert.equal(POLICY.length, 9, 'all 8 games with a page, plus Bharat Water Sort, have a published policy');
   // Every policy: AdMob rewarded + banner only, personalised ads via the advertising ID, UMP, the
   // Google HEAD Date time check, no account, the delete page, 18+.
   for (const g of POLICY) {
@@ -279,8 +281,11 @@ test('privacy pages match each game\'s SDKs and current behaviour', () => {
       assert.match(s, /personalised using the advertising ID/, g.id);
       assert.match(s, /User Messaging Platform \(UMP\)/, g.id);
       assert.match(s, /European Economic Area \(EEA\), the UK or Switzerland/, g.id);
-      assert.match(s, /HTTPS HEAD request, with no body, to https:\/\/www\.google\.com\/generate_204 and reads only the Date header/, g.id);
-      assert.match(s, /no advertising or device ID/, g.id);
+      // Bharat Water Sort uses the phone's own clock for daily limits, so its policy claims no time check.
+      if (g.id !== 'watersort') {
+        assert.match(s, /HTTPS HEAD request, with no body, to https:\/\/www\.google\.com\/generate_204 and reads only the Date header/, g.id);
+        assert.match(s, /no advertising or device ID/, g.id);
+      }
       assert.match(s, /at most 11 rewarded ads a day, with a 60-second wait after each one/, g.id);
     } else {
       assert.ok(!/User Messaging Platform|generate_204|at most 11 rewarded/.test(s), 'Snakes policy claims only what the app does today');
@@ -292,7 +297,8 @@ test('privacy pages match each game\'s SDKs and current behaviour', () => {
     assert.ok(read(join(PUB, g.slug, 'privacy.html')).includes('href="/delete"'), `${g.id} links the delete page`);
     assert.ok(s.includes(g.package), `${g.slug} names its package`);
     assert.ok(s.includes(S.supportEmail));
-    assert.ok(read(join(PUB, g.slug, 'privacy.html')).includes('<time datetime="2026-12-07">7 December 2026</time>'), `${g.id} date`);
+    const [iso, date] = g.id === 'watersort' ? ['2026-12-18', '18 December 2026'] : ['2026-12-07', '7 December 2026'];
+    assert.ok(read(join(PUB, g.slug, 'privacy.html')).includes(`<time datetime="${iso}">${date}</time>`), `${g.id} date`);
   }
   // The real Privacy choices path in each app (never a generic "Account" for games without one).
   const paths = {
@@ -381,17 +387,17 @@ test('privacy pages match each game\'s SDKs and current behaviour', () => {
   }
 });
 
-test('home shows all 8 games as equal cards in one Our games grid, in EN and HI', () => {
+test('home shows all 9 games as equal cards in one Our games grid, in EN and HI', () => {
   const home = read(join(PUB, 'index.html'));
   assert.ok(!home.includes('<section class="workshop"'), 'no separate Coming soon section');
   assert.ok(!/#workshop/.test(home), 'no #workshop anchor left');
   const grid = home.slice(home.indexOf('<ul class="game-grid">'), home.indexOf('</ul>', home.indexOf('<ul class="game-grid">')));
   assert.match(home, /<h2 id="games-title"><span data-i18n="t\d+">Our games<\/span><\/h2>/);
-  assert.match(home, /Eight games from one studio/);
+  assert.match(home, /Nine games from one studio/);
   const cards = grid.split('<li class="card"').slice(1);
-  assert.equal(cards.length, 8, 'eight cards');
+  assert.equal(cards.length, 9, 'nine cards');
   assert.deepEqual(cards.map((c) => c.match(/^ id="g-([a-z]+)"/)[1]),
-    ['ludo', 'block', 'mela', 'carrom', 'sudoku', 'callbreak', 'bubble', 'snakes'], 'card order');
+    ['ludo', 'block', 'mela', 'carrom', 'sudoku', 'callbreak', 'bubble', 'snakes', 'watersort'], 'card order');
   assert.ok(home.includes('<span id="workshop" aria-hidden="true"></span>'), 'old /#workshop links land on the grid');
   assert.ok(home.indexOf('id="workshop"') > home.indexOf('<section class="catalog" id="games"'), '#workshop is inside the grid section');
   const T = JSON.parse(home.match(/<script type="application\/json" id="i18n-hi">([\s\S]*?)<\/script>/)[1]);
@@ -426,7 +432,44 @@ test('home shows all 8 games as equal cards in one Our games grid, in EN and HI'
   }
 });
 
-const COMING = DATA.games.filter((g) => g.status === 'coming-soon');
+test('Bharat Water Sort has a privacy-only page written from its own app', () => {
+  const g = DATA.games.find((x) => x.id === 'watersort');
+  assert.equal(g.slug, 'water-sort');
+  assert.equal(g.package, 'com.bharatjoy.watersort');
+  assert.equal(g.privacyOnly, true);
+  assert.ok(!existsSync(join(PUB, 'water-sort', 'index.html')), 'no Water Sort game page yet');
+  const html = read(join(PUB, 'water-sort', 'privacy.html'));
+  const s = visible(html);
+  assert.ok(html.includes('<link rel="canonical" href="https://tejona.com/water-sort/privacy">'), 'canonical');
+  assert.match(s, /package com\.bharatjoy\.watersort/);
+  assert.match(s, /at any time in Settings, then Privacy choices\./);
+  assert.match(s, /Google, through AdMob, is the only third party/);
+  assert.match(s, /does not include Firebase or any other analytics service/);
+  assert.ok(!/generate_204|Verified time check/.test(s), 'Water Sort has no Google time check');
+  assert.match(s, /bottom of the game screen while you play a level, not during the tutorial/);
+  assert.match(html, /<a href="\/"><span data-i18n="t\d+">Home<\/span><\/a>/, 'privacy-only page links Home, not a missing game page');
+  assert.ok(!html.includes('href="/water-sort/"'), 'no link to a missing Water Sort game page');
+  assert.ok(html.includes('og:image" content="https://tejona.com/assets/img/icons/watersort-icon-512.jpg"'));
+  const article = html.slice(html.indexOf('<article'), html.indexOf('</article>'));
+  for (const other of ['Sudoku', 'Bubble Shooter', 'Call Break', 'Ludo', 'Carrom', 'Sweet Mela', 'Saanp Seedhi']) {
+    assert.ok(!article.includes(other), 'Water Sort policy mentions ' + other);
+  }
+  const card = read(join(PUB, 'index.html')).split('<li class="card" id="g-watersort">')[1]?.split('</li>')[0];
+  assert.ok(card, 'Water Sort card on the home grid');
+  assert.ok(card.includes('src="/assets/img/icons/watersort-icon-192.webp"'), 'Water Sort card uses its icon');
+  assert.ok(card.includes('<h3 class="game-name"><a href="/water-sort/privacy">Bharat Water Sort</a></h3>'), 'Water Sort card name links its policy');
+  assert.ok(card.includes('href="/water-sort/privacy"') && !card.includes('href="/water-sort/"'), 'Water Sort card links only its policy, no missing game page');
+  assert.ok(card.includes('Coming soon'), 'Water Sort card is Coming soon');
+  assert.match(read(join(PUB, 'delete.html')), /Bharat Water Sort <span lang="hi">\([^<]+<\/span>, package com\.bharatjoy\.watersort/);
+  assert.ok(read(join(PUB, 'contact.html')).includes('href="/water-sort/privacy"'));
+  const rules = parseRedirects(read(join(PUB, '_redirects')));
+  const hit = applyRedirects(rules, '/water-sort/privacy.html');
+  assert.equal(hit?.destination, '/water-sort/privacy');
+  assert.equal(hit?.code, '301');
+  assert.equal(applyRedirects(rules, '/water-sort/privacy'), null);
+});
+
+const COMING = DATA.games.filter((g) => g.status === 'coming-soon' && !g.privacyOnly);
 const pageOf = (g) => read(join(PUB, g.slug, 'index.html'));
 const hiMap = (html) => JSON.parse(html.match(/<script type="application\/json" id="i18n-hi">([\s\S]*?)<\/script>/)[1]);
 const hiFor = (html, en) => { const k = html.match(new RegExp(`data-i18n="(t\\d+)">${en.replace(/[.()+?*[\]]/g, '\\$&')}<`))?.[1]; return k && hiMap(html)[k]; };
@@ -436,7 +479,7 @@ test('the 5 coming-soon games are Carrom, Sudoku, Call Break, Bubble Shooter and
 });
 
 test('every game, closed testing or coming soon, has a full game page in the same structure', () => {
-  for (const g of DATA.games) {
+  for (const g of PAGED) {
     const html = pageOf(g);
     for (const cls of ['game-hero', 'game-copy', 'feature-block', 'feats', 'feat-shot', 'note', 'links']) {
       assert.ok(html.includes(`class="${cls}"`), `${g.slug} has .${cls}`);
@@ -498,7 +541,7 @@ test('every screenshot sits in a frame close to its own shape, so little is crop
   const css = read(join(PUB, 'assets/css/site.css'));
   const FRAMES = { 'screen': 844 / 390, 'screen r169': 16 / 9, 'screen r12': 2 };
   assert.match(css, /\.screen\.r12\{aspect-ratio:1\/2\}/);
-  for (const g of DATA.games) {
+  for (const g of PAGED) {
     const html = pageOf(g);
     for (const sh of g.shots) {
       const cls = html.match(new RegExp(`<div class="(screen[^"]*)"><img src="${sh.src}"`))?.[1];
