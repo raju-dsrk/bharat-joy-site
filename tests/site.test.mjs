@@ -387,17 +387,17 @@ test('privacy pages match each game\'s SDKs and current behaviour', () => {
   }
 });
 
-test('home shows all 8 games as equal cards in one Our games grid, in EN and HI', () => {
+test('home shows all 9 games as equal cards in one Our games grid, in EN and HI', () => {
   const home = read(join(PUB, 'index.html'));
   assert.ok(!home.includes('<section class="workshop"'), 'no separate Coming soon section');
   assert.ok(!/#workshop/.test(home), 'no #workshop anchor left');
   const grid = home.slice(home.indexOf('<ul class="game-grid">'), home.indexOf('</ul>', home.indexOf('<ul class="game-grid">')));
   assert.match(home, /<h2 id="games-title"><span data-i18n="t\d+">Our games<\/span><\/h2>/);
-  assert.match(home, /Eight games from one studio/);
+  assert.match(home, /Nine games from one studio/);
   const cards = grid.split('<li class="card"').slice(1);
-  assert.equal(cards.length, 8, 'eight cards');
+  assert.equal(cards.length, 9, 'nine cards');
   assert.deepEqual(cards.map((c) => c.match(/^ id="g-([a-z]+)"/)[1]),
-    ['ludo', 'block', 'mela', 'carrom', 'sudoku', 'callbreak', 'bubble', 'snakes'], 'card order');
+    ['ludo', 'block', 'mela', 'carrom', 'sudoku', 'callbreak', 'bubble', 'snakes', 'watersort'], 'card order');
   assert.ok(home.includes('<span id="workshop" aria-hidden="true"></span>'), 'old /#workshop links land on the grid');
   assert.ok(home.indexOf('id="workshop"') > home.indexOf('<section class="catalog" id="games"'), '#workshop is inside the grid section');
   const T = JSON.parse(home.match(/<script type="application\/json" id="i18n-hi">([\s\S]*?)<\/script>/)[1]);
@@ -454,7 +454,12 @@ test('Bharat Water Sort has a privacy-only page written from its own app', () =>
   for (const other of ['Sudoku', 'Bubble Shooter', 'Call Break', 'Ludo', 'Carrom', 'Sweet Mela', 'Saanp Seedhi']) {
     assert.ok(!article.includes(other), 'Water Sort policy mentions ' + other);
   }
-  assert.ok(!read(join(PUB, 'index.html')).includes('g-watersort"'), 'no Water Sort card on the home grid yet');
+  const card = read(join(PUB, 'index.html')).split('<li class="card" id="g-watersort">')[1]?.split('</li>')[0];
+  assert.ok(card, 'Water Sort card on the home grid');
+  assert.ok(card.includes('src="/assets/img/icons/watersort-icon-192.webp"'), 'Water Sort card uses its icon');
+  assert.ok(card.includes('<h3 class="game-name"><a href="/water-sort/privacy">Bharat Water Sort</a></h3>'), 'Water Sort card name links its policy');
+  assert.ok(card.includes('href="/water-sort/privacy"') && !card.includes('href="/water-sort/"'), 'Water Sort card links only its policy, no missing game page');
+  assert.ok(card.includes('Coming soon'), 'Water Sort card is Coming soon');
   assert.match(read(join(PUB, 'delete.html')), /Bharat Water Sort <span lang="hi">\([^<]+<\/span>, package com\.bharatjoy\.watersort/);
   assert.ok(read(join(PUB, 'contact.html')).includes('href="/water-sort/privacy"'));
   const rules = parseRedirects(read(join(PUB, '_redirects')));
@@ -464,7 +469,7 @@ test('Bharat Water Sort has a privacy-only page written from its own app', () =>
   assert.equal(applyRedirects(rules, '/water-sort/privacy'), null);
 });
 
-const COMING = DATA.games.filter((g) => g.status === 'coming-soon');
+const COMING = DATA.games.filter((g) => g.status === 'coming-soon' && !g.privacyOnly);
 const pageOf = (g) => read(join(PUB, g.slug, 'index.html'));
 const hiMap = (html) => JSON.parse(html.match(/<script type="application\/json" id="i18n-hi">([\s\S]*?)<\/script>/)[1]);
 const hiFor = (html, en) => { const k = html.match(new RegExp(`data-i18n="(t\\d+)">${en.replace(/[.()+?*[\]]/g, '\\$&')}<`))?.[1]; return k && hiMap(html)[k]; };
